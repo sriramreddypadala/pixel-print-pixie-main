@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* pixxel8 Design System - Pixel-art Photo Booth */
+
+@layer base {
+  :root {
+    /* Cream background */
+    --background: 26 25% 89%;
+    --foreground: 0 0% 13%;
+
+    /* Card uses slightly lighter cream */
+    --card: 30 30% 92%;
+    --card-foreground: 0 0% 13%;
+
+    --popover: 30 30% 92%;
+    --popover-foreground: 0 0% 13%;
+
+    /* Primary - Accent Green */
+    --primary: 78 26% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Dusty Mauve */
+    --secondary: 14 37% 74%;
+    --secondary-foreground: 0 0% 13%;
+
+    /* Muted */
+    --muted: 26 20% 85%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent - Pixel Highlight Orange */
+    --accent: 36 100% 65%;
+    --accent-foreground: 0 0% 13%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 14 20% 80%;
+    --input: 14 20% 80%;
+    --ring: 78 26% 48%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --cream: 26 25% 89%;
+    --mauve: 14 37% 74%;
+    --green: 78 26% 48%;
+    --deep-text: 0 0% 13%;
+    --pixel-highlight: 36 100% 65%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 26 25% 89%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 26 25% 89%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 26 25% 89%;
+
+    --primary: 78 30% 55%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 14 30% 35%;
+    --secondary-foreground: 26 25% 89%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 26 15% 65%;
+
+    --accent: 36 100% 65%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 78 30% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .pixel-text {
+    font-family: 'Press Start 2P', cursive;
+  }
+
+  .pixel-border {
+    box-shadow: 
+      4px 0 0 0 hsl(var(--foreground)),
+      -4px 0 0 0 hsl(var(--foreground)),
+      0 4px 0 0 hsl(var(--foreground)),
+      0 -4px 0 0 hsl(var(--foreground));
+  }
+
+  .pixel-shadow {
+    box-shadow: 
+      4px 4px 0 0 hsl(var(--foreground) / 0.2);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--background)) 0%,
+      hsl(var(--secondary) / 0.3) 50%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  .sparkle-hover {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sparkle-hover::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      hsl(var(--pixel-highlight) / 0.3) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%) rotate(45deg);
+    transition: transform 0.6s ease;
+  }
+
+  .sparkle-hover:hover::after {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
