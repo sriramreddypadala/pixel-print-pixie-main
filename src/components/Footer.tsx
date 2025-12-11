@@ -1,7 +1,12 @@
-import { Instagram, Twitter, Linkedin, Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+
+  const contacts = [
+    { icon: Mail, text: "pixxel8.manager@gmail.com", href: "mailto:pixxel8.manager@gmail.com", label: "Email" },
+    { icon: Phone, text: "+91 8056158085", href: "tel:+918056158085", label: "Phone" },
+  ];
 
   const links = {
     product: [
@@ -22,13 +27,6 @@ const Footer = () => {
     ],
   };
 
-  const socialLinks = [
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Mail, href: "mailto:hello@pixxel8.com", label: "Email" },
-  ];
-
   return (
     <footer className="bg-foreground text-background py-16">
       <div className="container mx-auto px-4">
@@ -40,15 +38,22 @@ const Footer = () => {
               Self-service photo booth software with a pixel-art aesthetic. 
               Capture, print, and create memories.
             </p>
-            <div className="flex gap-4">
-              {socialLinks.map(({ icon: Icon, href, label }) => (
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="font-bold text-lg mb-4">Contact</h3>
+            <div className="space-y-4">
+              {contacts.map(({ icon: Icon, text, href, label }) => (
                 <a
                   key={label}
                   href={href}
-                  className="w-10 h-10 rounded-lg bg-background/10 hover:bg-background/20 flex items-center justify-center transition-colors"
-                  aria-label={label}
+                  className="flex items-center gap-3 text-background/70 hover:text-background transition-colors group"
                 >
-                  <Icon className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-lg bg-background/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-sm">{text}</span>
                 </a>
               ))}
             </div>
@@ -109,7 +114,7 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-background/20 text-center md:text-left md:flex md:justify-between md:items-center">
           <p className="text-background/60 text-sm">
-            © {currentYear} pixxel8. All rights reserved.
+            © {currentYear} Zidi Digital Solutions. All rights reserved.
           </p>
           <p className="text-background/60 text-sm mt-2 md:mt-0">
             Capture. Print. Smile.
